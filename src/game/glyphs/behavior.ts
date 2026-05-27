@@ -566,6 +566,13 @@ function classifyByKind(
         isWall: false,
         effectKind: null,
       };
+    case "piletop":
+      return {
+        materialKind: "piletop",
+        geometryKind: "floor",
+        isWall: false,
+        effectKind: null,
+      };
     case "warning":
       return {
         materialKind: "effect_warning",

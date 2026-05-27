@@ -2363,6 +2363,10 @@ class Nethack3DEngine implements Nethack3DEngineController {
       color: 0xa87f1a,
       emissive: 0x352707,
     }),
+    piletop: new THREE.MeshLambertMaterial({
+      color: 0x070586,
+      emissive: 0x52707,
+    }),
     effect_warning: new THREE.MeshLambertMaterial({
       color: 0x9d6e1f,
       emissive: 0x302109,
@@ -7975,6 +7979,7 @@ class Nethack3DEngine implements Nethack3DEngineController {
       case "effect_swallow":
         return 7;
       case "item":
+      case "piletop":
         return 8;
       case "monster_hostile":
         return 9;
@@ -20801,6 +20806,8 @@ class Nethack3DEngine implements Nethack3DEngineController {
         return this.materials.monster_neutral;
       case "item":
         return this.materials.item;
+      case "piletop":
+        return this.materials.piletop;
       case "effect_warning":
         return this.materials.effect_warning;
       case "effect_zap":
@@ -26111,12 +26118,22 @@ class Nethack3DEngine implements Nethack3DEngineController {
         tileTextColor = netHackColorHex;
       }
       glyphBackgroundColorHex = "#1f1f1f";
-      const shouldUsePetReverseVideo =
+      const isClassicOpenDoorTile =
+        renderBehavior.materialKind === "door" && !renderBehavior.isWall;
+      if (isClassicOpenDoorTile) {
+        // Native NetHack readability: open doors appear as a brown door cell.
+        glyphBackgroundColorHex = "#8d6e63";
+        tileTextColor = "#120c08";
+      }
+      const shouldUsePetOrPileReverseVideo =
         renderBehavior.effective.kind === "pet" ||
-        renderBehavior.effective.kind === "ridden";
-      if (shouldUsePetReverseVideo && tileGlyphChar.trim().length > 0) {
-        glyphBackgroundColorHex = "#f2f2f2";
-        tileTextColor = "#0d0d0d";
+        renderBehavior.effective.kind === "ridden" ||
+        renderBehavior.materialKind === "piletop";
+      if (shouldUsePetOrPileReverseVideo && tileGlyphChar.trim().length > 0) {
+        const nextBackgroundColorHex = tileTextColor;
+        const nextTextColor = glyphBackgroundColorHex ?? "#1f1f1f";
+        glyphBackgroundColorHex = nextBackgroundColorHex;
+        tileTextColor = nextTextColor;
       }
     }
     if (shouldTraceAsciiPlayerTile) {
