@@ -51,7 +51,7 @@ async function loadGlyphCatalogModule(
       return existing;
     }
     const mod =
-      (await import("./glyph-catalog.5.generated")) as GlyphCatalogModule;
+      (await import("./glyph-catalog.5.piletops")) as GlyphCatalogModule;
     GLYPH_CATALOG_BY_VERSION["5.0"] = mod;
     return mod;
   }
